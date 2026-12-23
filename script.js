@@ -51,16 +51,15 @@ async function sendMessage() {
     chatMessages.appendChild(typing);
 
     try {
-        const response = await fetch("/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                messages: conversation
-            })
-        });
-
+       const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        messages: conversation
+    })
+});
         const data = await response.json();
 
         if (!response.ok) {
